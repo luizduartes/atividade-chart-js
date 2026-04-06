@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Praticando Chart.js</title>
+  </head>
+  <style>
+    .chart-container {
+        display: flex;
+        width: 50%;
+    }
+  </style>
+  <body>
+    <div class="chart-container">
+      <canvas id="chart_bar"></canvas>
+      <canvas id="chart_line"></canvas>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </body>
+  <script>
+    const ctx_bar = document.getElementById("chart_bar");
+    const ctx_line = document.getElementById("chart_line");
+    const blueColor = "#36a2eb"
+    const redColor = "#ff6283"
+
+    new Chart(ctx_bar, {
+      type: "bar",
+      data: {
+        labels: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"],
+        datasets: [
+          {
+            label: "Temperatura Média",
+            data: [22, 24, 27, 23, 20, 18],
+            backgroundColor: redColor,
+          },
+          {
+            label: "Umidade Média",
+            data: [90, 89, 93, 87, 88, 82],
+            backgroundColor: blueColor,
+          }
+        ],
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+          },
+        },
+      },
+    });
+
+    new Chart(ctx_line, {
+      type: "line",
+      data: {
+        labels: ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+        datasets: [
+          {
+            label: "Temperatura",
+            data: [30, 29, 28, 25, 22, 23],
+            backgroundColor: redColor,
+            borderColor: redColor
+        },
+        {
+            label: "Umidade",
+            data: [80, 82, 80, 85, 80, 83],
+            backgroundColor: blueColor,
+            borderColor: blueColor
+          }
+        ],
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+          },
+        },
+      },
+    });
+  </script>
+</html>
